@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namma Angadi — Tamil Nadu Groceries</title>
+<meta name="description" content="A vibrant Tamil Nadu inspired animated grocery store website concept.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --green:#0d6b45; --green2:#128957; --cream:#fff8e9; --yellow:#ffc928;
+  --orange:#ef7d32; --red:#d94a3d; --ink:#17352a; --white:#fff;
+  --shadow:0 18px 50px rgba(21,65,47,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Poppins,sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,#fffdf7 0%,#fff8e9 100%);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;border:0;cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+
+.topbar{background:var(--green);color:white;padding:8px 0;font-size:13px}
+.topbar .container{display:flex;justify-content:space-between;gap:15px}
+
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,253,247,.92);
+  backdrop-filter:blur(14px);border-bottom:1px solid rgba(13,107,69,.08)
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;color:var(--green)}
+.logo-mark{
+  width:44px;height:44px;border-radius:14px;background:var(--yellow);
+  display:grid;place-items:center;font-size:25px;box-shadow:0 6px 0 #e3a900
+}
+nav{display:flex;gap:28px;font-weight:600;font-size:14px}
+nav a:hover{color:var(--orange)}
+.actions{display:flex;gap:10px;align-items:center}
+.icon-btn{
+  width:42px;height:42px;border-radius:13px;background:white;border:1px solid #eee;
+  display:grid;place-items:center;position:relative;box-shadow:0 5px 15px #00000008
+}
+.badge{
+  position:absolute;right:-5px;top:-5px;background:var(--red);color:#fff;
+  min-width:19px;height:19px;border-radius:50%;font-size:11px;display:grid;place-items:center
+}
+
+.hero{padding:65px 0 45px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:35px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;background:#e6f6ec;color:var(--green);
+  padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:18px
+}
+h1{
+  font-family:"Baloo 2",sans-serif;font-size:clamp(48px,7vw,78px);
+  line-height:.92;letter-spacing:-2px;color:var(--green);max-width:650px
+}
+h1 span{color:var(--orange)}
+.hero p{font-size:17px;line-height:1.7;color:#607269;max-width:580px;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  padding:14px 22px;border-radius:15px;font-weight:700;transition:.25s;
+  display:inline-flex;align-items:center;gap:8px
+}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 0 #074b31}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-light{background:#fff;border:1px solid #e8e5dc}
+.stats{display:flex;gap:28px;margin-top:30px}
+.stat strong{display:block;font-size:22px;color:var(--green)}
+.stat small{color:#75857e}
+
+.hero-art{min-height:430px;position:relative;display:grid;place-items:center}
+.blob{
+  width:370px;height:370px;background:#ffe8a1;border-radius:48% 52% 58% 42%;
+  transform:rotate(-8deg);position:absolute;animation:float 5s ease-in-out infinite
+}
+.basket{
+  position:relative;width:285px;height:225px;background:#b87935;border-radius:22px 22px 50px 50px;
+  border:9px solid #875021;transform:rotate(-3deg);box-shadow:var(--shadow);z-index:2;
+  display:flex;justify-content:center;align-items:flex-end;padding-bottom:18px
+}
+.basket:before{
+  content:"";position:absolute;width:175px;height:120px;border:12px solid #875021;
+  border-bottom:0;border-radius:100px 100px 0 0;top:-75px
+}
+.food{position:absolute;z-index:4;font-size:70px;animation:bob 3s ease-in-out infinite}
+.food.one{top:65px;left:55px}.food.two{top:35px;right:55px}.food.three{top:115px;left:105px;font-size:62px}
+.flower{position:absolute;font-size:38px;animation:spin 8s linear infinite}
+.flower.f1{top:20px;right:35px}.flower.f2{bottom:40px;left:5px}
+@keyframes float{50%{transform:translateY(-10px) rotate(-3deg)}}
+@keyframes bob{50%{transform:translateY(-13px) rotate(5deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.ticker{background:var(--yellow);overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:700}
+.ticker-track{display:inline-block;animation:marquee 22s linear infinite}
+.ticker span{margin:0 30px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+.section{padding:75px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
+.kicker{color:var(--orange);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}
+h2{font-family:"Baloo 2";font-size:42px;color:var(--green);line-height:1.05;margin-top:4px}
+.section-head p{color:#718078;max-width:450px;text-align:right;font-size:14px}
+
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{
+  background:#fff;border:1px solid #eee7d8;border-radius:20px;padding:18px 10px;text-align:center;
+  transition:.25s;box-shadow:0 8px 25px #00000005
+}
+.cat:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.cat-icon{font-size:38px;margin-bottom:8px}.cat b{font-size:13px}
+
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{
+  background:#fff;border:1px solid #eee8dc;border-radius:22px;padding:14px;position:relative;
+  transition:.25s;box-shadow:0 8px 25px #00000005
+}
+.card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.pic{
+  height:175px;border-radius:17px;background:#f4f6df;display:grid;place-items:center;
+  font-size:82px;margin-bottom:13px
+}
+.tag{position:absolute;top:24px;left:24px;background:#e8f5e9;color:var(--green);font-size:10px;font-weight:800;padding:5px 8px;border-radius:8px}
+.card h3{font-size:15px;margin-bottom:4px}.unit{font-size:11px;color:#8b9690}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price strong{font-size:19px;color:var(--green)}
+.add{
+  width:38px;height:38px;border-radius:12px;background:var(--green);color:#fff;font-size:22px;
+  transition:.2s
+}
+.add:hover{background:var(--orange);transform:rotate(8deg)}
+
+.banner{
+  background:var(--green);border-radius:30px;padding:35px 45px;color:white;
+  display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden;position:relative
+}
+.banner:after{content:"🌾  🥥  🌿";position:absolute;right:20px;bottom:-10px;font-size:70px;opacity:.13}
+.banner h2{color:white}.banner p{color:#d5eee2;margin-top:8px;font-size:14px}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:#fff;border-radius:22px;padding:24px;border:1px solid #eee8dc}
+.feature-icon{font-size:32px}.feature h3{margin:10px 0 5px}.feature p{font-size:13px;color:#77847e;line-height:1.6}
+
+footer{background:#113f2e;color:#d9eee3;padding:50px 0 25px;margin-top:30px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px}
+footer .logo{color:#fff}.footer-logo{margin-bottom:14px}
+footer p,footer a{font-size:13px;color:#a9c5b9;line-height:2}
+footer h4{color:#fff;margin-bottom:10px}
+.copy{border-top:1px solid #ffffff18;margin-top:35px;padding-top:18px;font-size:11px;color:#8eada0;display:flex;justify-content:space-between}
+
+.toast{
+  position:fixed;right:20px;bottom:20px;background:#17352a;color:#fff;padding:14px 18px;
+  border-radius:14px;transform:translateY(120px);opacity:0;transition:.35s;z-index:100;font-size:13px
+}
+.toast.show{transform:none;opacity:1}
+
+@media(max-width:900px){
+  nav{display:none}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:360px}
+  .categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .topbar .container{justify-content:center}.topbar span:last-child{display:none}
+  .nav{height:65px}.logo{font-size:20px}.logo-mark{width:38px;height:38px}
+  .hero{padding-top:40px}.hero-art{min-height:310px}.blob{width:280px;height:280px}.basket{width:230px;height:185px}
+  .food{font-size:55px}.food.one{left:35px}.food.two{right:35px}
+  .section{padding:55px 0}.section-head{display:block}.section-head p{text-align:left;margin-top:10px}
+  h2{font-size:36px}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr 1fr;gap:10px}
+  .pic{height:135px;font-size:60px}.card{padding:10px}.banner{padding:28px 22px;display:block}
+  .banner .btn{margin-top:18px}.features{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}
+  .stats{gap:15px}.stats strong{font-size:18px}.stats small{font-size:10px}
+}
+
+/* PREMIUM DEMO ENHANCEMENTS */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035;background-image:radial-gradient(#0d6b45 1px,transparent 1px);background-size:18px 18px}
+.demo-ribbon{position:fixed;top:112px;right:-78px;z-index:80;background:#c92e2e;color:#fff;padding:10px 82px;font-size:11px;font-weight:800;letter-spacing:1.2px;transform:rotate(45deg);box-shadow:0 5px 20px #0003}
+.demo-notice{margin:18px auto 0;width:min(1120px,92%);background:linear-gradient(135deg,#fff1d9,#fff7ed);border:2px solid #f0b44b;border-radius:20px;padding:17px 20px;display:flex;gap:15px;align-items:center;box-shadow:0 10px 35px #9d6c1b14}
+.demo-notice strong{color:#a33a22}.demo-notice p{font-size:12px;color:#755f4c;line-height:1.5}
+.premium-glow{position:absolute;width:180px;height:180px;background:#fff;filter:blur(50px);opacity:.4;border-radius:50%;animation:glowmove 7s ease-in-out infinite}
+@keyframes glowmove{50%{transform:translate(60px,-30px);opacity:.65}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.product-count{display:inline-flex;background:#eaf7ee;color:var(--green);padding:6px 10px;border-radius:99px;font-size:11px;font-weight:800;margin-left:8px}
+.search-panel{position:fixed;inset:0;background:#102f25eF;backdrop-filter:blur(18px);z-index:200;display:none;place-items:center;padding:20px}
+.search-panel.open{display:grid}
+.search-box{width:min(650px,95%);background:#fff;border-radius:28px;padding:28px;box-shadow:0 30px 100px #0006}
+.search-box input{width:100%;padding:17px;border:1px solid #ddd;border-radius:15px;font-size:16px;outline:none;margin:15px 0}
+.close-search{float:right;background:#eee;width:35px;height:35px;border-radius:50%}
+.product-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter{background:#fff;border:1px solid #e8e3d7;padding:9px 13px;border-radius:99px;font-size:12px;font-weight:700}
+.filter.active,.filter:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.product-more{display:none}
+.product-more.show{display:block}
+@media(max-width:560px){.demo-ribbon{top:93px;right:-95px;font-size:9px}.demo-notice{align-items:flex-start}.product-count{display:block;width:max-content;margin:7px 0 0}}
+
+</style>
+</head>
+<body>
+<div class="demo-ribbon">FAKE • EDUCATIONAL DEMO</div>
+<div class="demo-notice reveal">
+  <div style="font-size:30px">⚠️</div>
+  <div>
+    <strong>IMPORTANT: THIS IS A COMPLETELY FAKE WEBSITE</strong>
+    <p><b>Namma Angadi does NOT represent a real shop, store, company, delivery service or business.</b>
+    This website is created strictly for educational, design and demonstration purposes. Products, prices, delivery claims and shopping interactions are fictional.</p>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="container">
+    <span>🌴 Vanakkam! Fresh groceries, Tamil Nadu style.</span>
+    <span>🚚 Free delivery above ₹499</span>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#"><span class="logo-mark">🥥</span>Namma Angadi</a>
+    <nav>
+      <a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Groceries</a><a href="#why">Why Us</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" onclick="searchStore()">⌕</button>
+      <button class="icon-btn" onclick="showCart()">🛒<span class="badge" id="count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">🇮🇳 Made for Tamil Nadu homes</div>
+      <h1>Freshness from our <span>ooru</span> to your home.</h1>
+      <p>Everyday groceries, native favourites and kitchen essentials — brought together in a warm, modern Tamil Nadu shopping experience.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#products">Shop groceries →</a>
+        <a class="btn btn-light" href="#categories">Explore categories</a>
+      </div>
+      <div class="stats">
+        <div><strong>500+</strong><small>daily essentials</small></div>
+        <div><strong>30 min</strong><small>local delivery*</small></div>
+        <div><strong>100%</strong><small>freshness focus</small></div>
+      </div>
+    </div>
+    <div class="hero-art"><div class="premium-glow"></div>
+      <div class="blob"></div>
+      <div class="flower f1">🌼</div><div class="flower f2">🌿</div>
+      <div class="food one">🍌</div><div class="food two">🥥</div><div class="food three">🍅</div>
+      <div class="basket"></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-track">
+  <span>🌾 Rice</span><span>🥥 Coconut</span><span>🌶️ Spices</span><span>🥭 Fruits</span><span>🥬 Vegetables</span><span>☕ Coffee</span>
+  <span>🌾 Rice</span><span>🥥 Coconut</span><span>🌶️ Spices</span><span>🥭 Fruits</span><span>🥬 Vegetables</span><span>☕ Coffee</span>
+</div></div>
+
+<section class="section reveal" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <div><div class="kicker">Namma selection</div><h2>Shop by category</h2></div>
+      <p>From the pantry staples you grew up with to everyday essentials.</p>
+    </div>
+    <div class="categories">
+      <a class="cat" href="#products"><div class="cat-icon">🌾</div><b>Rice & Grains</b></a>
+      <a class="cat" href="#products"><div class="cat-icon">🥬</div><b>Vegetables</b></a>
+      <a class="cat" href="#products"><div class="cat-icon">🍎</div><b>Fruits</b></a>
+      <a class="cat" href="#products"><div class="cat-icon">🌶️</div><b>Spices</b></a>
+      <a class="cat" href="#products"><div class="cat-icon">🥛</div><b>Dairy</b></a>
+      <a class="cat" href="#products"><div class="cat-icon">🧼</div><b>Home Care</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Fictional catalogue</div>
+        <h2>Ooru favourites <span class="product-count">24 demo products</span></h2>
+      </div>
+      <p>All products, prices and shopping interactions below are fictional and exist only for this educational website demo.</p>
+    </div>
+
+    <div class="product-filters reveal">
+      <button class="filter active" onclick="filterProducts('all',this)">All</button>
+      <button class="filter" onclick="filterProducts('staples',this)">Rice & Staples</button>
+      <button class="filter" onclick="filterProducts('fresh',this)">Fresh Produce</button>
+      <button class="filter" onclick="filterProducts('spices',this)">Spices</button>
+      <button class="filter" onclick="filterProducts('drinks',this)">Drinks</button>
+      <button class="filter" onclick="filterProducts('home',this)">Home Care</button>
+    </div>
+
+    <div class="products">
+      <article class="card reveal" data-cat="staples"><span class="tag">BESTSELLER</span><div class="pic">🍚</div><h3>Ponni Raw Rice</h3><span class="unit">5 kg pack • Fictional</span><div class="price"><strong>₹329</strong><button class="add" onclick="addToCart('Ponni Raw Rice')">+</button></div></article>
+      <article class="card reveal" data-cat="staples"><span class="tag">TRADITIONAL</span><div class="pic">🌾</div><h3>Idli Rice</h3><span class="unit">5 kg pack • Fictional</span><div class="price"><strong>₹315</strong><button class="add" onclick="addToCart('Idli Rice')">+</button></div></article>
+      <article class="card reveal" data-cat="staples"><div class="pic">🫘</div><h3>Toor Dal</h3><span class="unit">1 kg • Fictional</span><div class="price"><strong>₹165</strong><button class="add" onclick="addToCart('Toor Dal')">+</button></div></article>
+      <article class="card reveal" data-cat="staples"><div class="pic">🌾</div><h3>Ragi Flour</h3><span class="unit">500 g • Fictional</span><div class="price"><strong>₹65</strong><button class="add" onclick="addToCart('Ragi Flour')">+</button></div></article>
+
+      <article class="card reveal" data-cat="fresh"><span class="tag">FRESH</span><div class="pic">🥥</div><h3>Fresh Coconut</h3><span class="unit">1 piece • Fictional</span><div class="price"><strong>₹45</strong><button class="add" onclick="addToCart('Fresh Coconut')">+</button></div></article>
+      <article class="card reveal" data-cat="fresh"><span class="tag">LOCAL PICK</span><div class="pic">🍅</div><h3>Country Tomato</h3><span class="unit">1 kg • Fictional</span><div class="price"><strong>₹58</strong><button class="add" onclick="addToCart('Country Tomato')">+</button></div></article>
+      <article class="card reveal" data-cat="fresh"><div class="pic">🥔</div><h3>Fresh Potato</h3><span class="unit">1 kg • Fictional</span><div class="price"><strong>₹48</strong><button class="add" onclick="addToCart('Fresh Potato')">+</button></div></article>
+      <article class="card reveal" data-cat="fresh"><div class="pic">🥬</div><h3>Murungai Keerai</h3><span class="unit">1 bunch • Fictional</span><div class="price"><strong>₹35</strong><button class="add" onclick="addToCart('Murungai Keerai')">+</button></div></article>
+      <article class="card reveal" data-cat="fresh"><div class="pic">🥭</div><h3>Alphonso Mango</h3><span class="unit">1 kg • Fictional</span><div class="price"><strong>₹180</strong><button class="add" onclick="addToCart('Alphonso Mango')">+</button></div></article>
+      <article class="card reveal" data-cat="fresh"><div class="pic">🍌</div><h3>Poovan Banana</h3><span class="unit">1 dozen • Fictional</span><div class="price"><strong>₹75</strong><button class="add" onclick="addToCart('Poovan Banana')">+</button></div></article>
+
+      <article class="card reveal" data-cat="spices"><span class="tag">PANTRY</span><div class="pic">🌶️</div><h3>Chilli Powder</h3><span class="unit">200 g • Fictional</span><div class="price"><strong>₹72</strong><button class="add" onclick="addToCart('Chilli Powder')">+</button></div></article>
+      <article class="card reveal" data-cat="spices"><div class="pic">🟡</div><h3>Turmeric Powder</h3><span class="unit">200 g • Fictional</span><div class="price"><strong>₹58</strong><button class="add" onclick="addToCart('Turmeric Powder')">+</button></div></article>
+      <article class="card reveal" data-cat="spices"><div class="pic">🫚</div><h3>Ginger</h3><span class="unit">250 g • Fictional</span><div class="price"><strong>₹42</strong><button class="add" onclick="addToCart('Ginger')">+</button></div></article>
+      <article class="card reveal" data-cat="spices"><div class="pic">🌿</div><h3>Curry Leaves</h3><span class="unit">1 bunch • Fictional</span><div class="price"><strong>₹20</strong><button class="add" onclick="addToCart('Curry Leaves')">+</button></div></article>
+
+      <article class="card reveal" data-cat="drinks"><span class="tag">FAVOURITE</span><div class="pic">☕</div><h3>Filter Coffee</h3><span class="unit">500 g • Fictional</span><div class="price"><strong>₹285</strong><button class="add" onclick="addToCart('Filter Coffee')">+</button></div></article>
+      <article class="card reveal" data-cat="drinks"><div class="pic">🥛</div><h3>Fresh Milk</h3><span class="unit">1 litre • Fictional</span><div class="price"><strong>₹58</strong><button class="add" onclick="addToCart('Fresh Milk')">+</button></div></article>
+      <article class="card reveal" data-cat="drinks"><div class="pic">🧃</div><h3>Mango Drink</h3><span class="unit">1 litre • Fictional</span><div class="price"><strong>₹110</strong><button class="add" onclick="addToCart('Mango Drink')">+</button></div></article>
+      <article class="card reveal" data-cat="drinks"><div class="pic">🥥</div><h3>Coconut Water</h3><span class="unit">1 bottle • Fictional</span><div class="price"><strong>₹55</strong><button class="add" onclick="addToCart('Coconut Water')">+</button></div></article>
+
+      <article class="card reveal" data-cat="home"><div class="pic">🧼</div><h3>Dish Wash Bar</h3><span class="unit">200 g • Fictional</span><div class="price"><strong>₹32</strong><button class="add" onclick="addToCart('Dish Wash Bar')">+</button></div></article>
+      <article class="card reveal" data-cat="home"><div class="pic">🧹</div><h3>Coconut Broom</h3><span class="unit">1 piece • Fictional</span><div class="price"><strong>₹85</strong><button class="add" onclick="addToCart('Coconut Broom')">+</button></div></article>
+      <article class="card reveal" data-cat="home"><div class="pic">🧴</div><h3>Floor Cleaner</h3><span class="unit">1 litre • Fictional</span><div class="price"><strong>₹145</strong><button class="add" onclick="addToCart('Floor Cleaner')">+</button></div></article>
+      <article class="card reveal" data-cat="home"><div class="pic">🧻</div><h3>Kitchen Towels</h3><span class="unit">Pack of 4 • Fictional</span><div class="price"><strong>₹99</strong><button class="add" onclick="addToCart('Kitchen Towels')">+</button></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal" id="why">
+  <div class="container">
+    <div class="banner">
+      <div><div class="kicker" style="color:#ffd75a">Namma promise</div><h2>Good food. Good prices. Good vibes.</h2><p>A friendly grocery experience inspired by Tamil Nadu markets and modern convenience.</p></div>
+      <a class="btn" style="background:#fff;color:var(--green)" href="#products">Start shopping</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container features">
+    <div class="feature"><div class="feature-icon">🚚</div><h3>Quick delivery</h3><p>Designed for convenient local grocery shopping without the market rush.</p></div>
+    <div class="feature"><div class="feature-icon">🌱</div><h3>Fresh-first</h3><p>Fresh produce and everyday pantry items presented with a clean, simple experience.</p></div>
+    <div class="feature"><div class="feature-icon">❤️</div><h3>Made with ooru love</h3><p>A colourful visual identity inspired by Tamil Nadu food, streets and culture.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="background:#fff8e9;color:#17352a;border-radius:20px;padding:18px 20px;margin-bottom:30px;border:1px solid #f0d99d">
+      <strong style="display:block;font-size:14px;color:#a33a22">⚠️ FAKE WEBSITE — EDUCATIONAL DEMO ONLY</strong>
+      <span style="font-size:12px;line-height:1.6">No real Namma Angadi shop exists. This website, products, prices, delivery information and ordering features are fictional and created only for educational/design demonstration.</span>
+    </div>
+    <div class="footer-grid">
+      <div><div class="logo footer-logo"><span class="logo-mark">🥥</span>Namma Angadi</div><p>A Tamil Nadu inspired grocery-store website concept.</p></div>
+      <div><h4>Shop</h4><a href="#categories">Categories</a><br><a href="#products">Groceries</a></div>
+      <div><h4>Contact</h4><a href="tel:9943402266">📞 9943402266</a><br><a href="#">Demo support only</a></div>
+      <div><h4>Follow</h4><a href="#">Instagram</a><br><a href="#">WhatsApp</a></div>
+    </div>
+    <div class="copy"><span>© 2026 Namma Angadi • FAKE EDUCATIONAL DEMO • NO REAL SHOP</span><span>Designed by <b style="color:#fff">Kiran Kumar</b> • Student, Maharishi Vidya Mandir KPK, MDU</span></div>
+  </div>
+</footer>
+
+<div class="search-panel" id="searchPanel">
+  <div class="search-box">
+    <button class="close-search" onclick="closeSearch()">×</button>
+    <div class="kicker">Fictional store search</div>
+    <h2>Find a grocery</h2>
+    <input id="searchInput" placeholder="Try rice, coconut, coffee..." oninput="liveSearch(this.value)">
+    <p id="searchResult" style="font-size:13px;color:#718078">This is a demo search. No real orders can be placed.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let cart=0;
+function addToCart(name){
+  cart++;
+  document.getElementById('count').textContent=cart;
+  const toast=document.getElementById('toast');
+  toast.textContent='🛒 '+name+' added to cart';
+  toast.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>toast.classList.remove('show'),1800);
+}
+function showCart(){
+  const toast=document.getElementById('toast');
+  toast.textContent=cart ? `🛒 You have ${cart} item${cart>1?'s':''} in your cart` : '🛒 Your cart is empty';
+  toast.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>toast.classList.remove('show'),1800);
+}
+function searchStore(){
+  document.getElementById('searchPanel').classList.add('open');
+  setTimeout(()=>document.getElementById('searchInput').focus(),100);
+}
+function closeSearch(){document.getElementById('searchPanel').classList.remove('open')}
+function liveSearch(term){
+  const cards=[...document.querySelectorAll('.card')];
+  const q=term.toLowerCase().trim();
+  let matches=0;
+  cards.forEach(c=>{
+    const hit=!q || c.innerText.toLowerCase().includes(q);
+    c.style.display=hit?'':'none';
+    if(hit) matches++;
+  });
+  document.getElementById('searchResult').textContent=q
+    ? `${matches} fictional product${matches===1?'':'s'} found — demo only.`
+    : 'This is a demo search. No real orders can be placed.';
+}
+function filterProducts(cat,btn){
+  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
+  });
+}
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach((entry,i)=>{
+    if(entry.isIntersecting){
+      setTimeout(()=>entry.target.classList.add('visible'),Math.min(i*50,250));
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSearch()});
+</script>
+</body>
+</html>
